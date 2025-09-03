@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!--
+  Proyecto: PISE — Protocolos de Emergencia del Colegio
+  Integrantes: (Reemplazar con nombres del equipo 2–3 personas)
+  Fecha: (dd/mm/aaaa)
+
+  📌 Instrucciones rápidas
+  1) Reemplaza los textos provisorios de cada emergencia con el contenido oficial cuando el profe lo entregue.
+  2) Sube imágenes a una carpeta /assets y actualiza los src correspondientes.
+  3) Para publicar en GitHub (desde la carpeta del proyecto):
+     git init
+     git add .
+     git commit -m "PISE: versión inicial"
+     git branch -M main
+     git remote add origin https://github.com/USUARIO/REPO.git
+     git push -u origin main
+  4) Activa GitHub Pages: Settings → Pages → Deploy from branch → main → /root → Save.
+
+  🧪 Accesibilidad y buenas prácticas
+  - Tipografía: Arial (según lineamientos).
+  - Contraste alto, tamaños accesibles, navegación por teclado, estados :focus visibles.
+  - Marcado semántico (header, main, section, nav, footer, figure, figcaption, dialog, details).
+  - Animaciones respetan reduce-motion.
+
+  🎨 Paleta oficial
+  - Azul principal: #00447A
+  - Verde 1: #83B81A
+  - Blanco: #FFFFFF
+  - Celeste: #7BDCFF
+  - Verde 2: #73BA00
+  - Gris claro de fondo: #F2F3F5
+
+  Licencia: MIT — pueden cambiarla si el colegio lo requiere.
+  -->
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PISE — Protocolos de Emergencia del Colegio</title>
+  <meta name="description" content="Sección PISE del colegio: qué hacer ante incendios, accidentes, sismos, fallas eléctricas, fugas de gas y uso de desfibrilador." />
+
+  <!-- Fuentes: Solo Arial por requerimiento -->
+  <style>
+    :root{
+      --azul:#00447A; /* principal */
+      --verde1:#83B81A; /* CTA */
+      --blanco:#FFFFFF;
+      --celeste:#7BDCFF;
+      --verde2:#73BA00; /* acento */
+      --gris:#F2F3F5; /* fondo */
+      --texto:#102027; /* neutro accesible */
+    }
+    html{box-sizing:border-box;}
+    *,*::before,*::after{box-sizing:inherit}
+    body{
+      margin:0; font-family:Arial, Helvetica, sans-serif; color:var(--texto);
+      background:var(--gris); line-height:1.5;
+    }
+    a{color:inherit}
+    img{max-width:100%; display:block}
+    .container{width:min(1100px, 92%); margin-inline:auto}
+
+    /* Header */
+    .skip-link{position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden}
+    .skip-link:focus{left:1rem;top:1rem;width:auto;height:auto;background:var(--blanco);padding:.5rem .75rem;border-radius:.5rem;outline:3px solid var(--celeste)}
+
+    header{
+      background:var(--azul); color:var(--blanco);
+      position:sticky; top:0; z-index:20;
+      box-shadow:0 4px 16px rgba(0,0,0,.15);
+    }
+    .header-inner{display:flex; align-items:center; justify-content:space-between; padding: .75rem 0}
+    .brand{display:flex; gap:.75rem; align-items:center}
+    .logo{inline-size:42px; block-size:42px; border-radius:10px; background:linear-gradient(135deg,var(--celeste),var(--verde1)); display:grid; place-items:center; font-weight:bold; color:var(--azul)}
+    .brand h1{font-size:1.1rem; margin:0}
+    nav ul{list-style:none; display:flex; gap:1rem; margin:0; padding:0}
+    nav a{display:inline-block; padding:.5rem .75rem; border-radius:999px; text-decoration:none}
+    nav a:focus, nav a:hover{background:rgba(255,255,255,.15)}
+
+    /* Hero */
+    .hero{background:linear-gradient(180deg, var(--azul), #01365f); color:var(--blanco); padding: clamp(2rem, 6vw, 4rem) 0}
+    .hero-grid{display:grid; grid-template-columns:1.2fr 1fr; gap:2rem; align-items:center}
+    .kpis{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:1rem}
+    .kpi{background:rgba(255,255,255,.1); padding:1rem; border-radius:1rem; text-align:center}
+    .kpi strong{font-size:1.4rem}
+    .cta{display:flex; gap:.75rem; margin-top:1rem; flex-wrap:wrap}
+    .btn{border:none; cursor:pointer; border-radius:999px; padding:.75rem 1rem; font-weight:bold; letter-spacing:.2px}
+    .btn.primary{background:var(--verde1); color:var(--azul)}
+    .btn.secondary{background:var(--blanco); color:var(--azul)}
+    .btn:focus{outline:3px solid var(--celeste); outline-offset:2px}
+
+    /* Emergencias */
+    .section{padding: clamp(2rem, 6vw, 3rem) 0}
+    .section h2{margin:0 0 .75rem; font-size:clamp(1.35rem, 3.5vw, 1.8rem)}
+    .cards{display:grid; grid-template-columns:repeat(6, 1fr); gap:1rem}
+    @media (max-width: 1100px){ .cards{grid-template-columns:repeat(3,1fr)} }
+    @media (max-width: 700px){ .cards{grid-template-columns:1fr} }
+
+    .card{background:var(--blanco); border-radius:1.25rem; box-shadow:0 6px 18px rgba(0,0,0,.06); overflow:hidden; display:flex; flex-direction:column}
+    .card-header{display:flex; align-items:center; gap:.75rem; padding:1rem; background:linear-gradient(135deg, var(--celeste), var(--blanco)); border-bottom:1px solid #e6e8eb}
+    .chip{font-size:.8rem; padding:.25rem .5rem; border-radius:999px; background:var(--gris); color:#334; margin-left:auto}
+    .card-body{padding:1rem; display:flex; flex-direction:column; gap:.75rem}
+    .risk{font-size:.95rem}
+    .actions{margin-top:auto; display:flex; gap:.5rem; flex-wrap:wrap}
+    .pill{border:1px solid #d7dadd; padding:.5rem .75rem; border-radius:999px; background:#fafbfc; cursor:pointer}
+    .pill.primary{background:var(--verde2); color:var(--blanco); border:none}
+    .pill:focus{outline:3px solid var(--celeste)}
+
+    /* Recursos */
+    .resources{display:grid; grid-template-columns:1.2fr 1fr; gap:1rem}
+    @media (max-width: 900px){ .resources{grid-template-columns:1fr} }
+    .media{background:var(--blanco); border-radius:1rem; overflow:hidden; box-shadow:0 6px 18px rgba(0,0,0,.06)}
+    .media iframe, .media video{aspect-ratio:16/9; width:100%; height:auto; display:block}
+    .gallery{display:grid; grid-template-columns:repeat(3,1fr); gap:.5rem}
+    @media (max-width: 700px){ .gallery{grid-template-columns:repeat(2,1fr)} }
+    figure{background:var(--blanco); border-radius:.75rem; padding:.5rem; margin:0; box-shadow:0 3px 12px rgba(0,0,0,.05)}
+    figcaption{font-size:.85rem; color:#445; margin-top:.25rem}
+
+    /* Footer */
+    footer{background:var(--azul); color:var(--blanco); padding:1.5rem 0; margin-top:2rem}
+    .footer-grid{display:grid; grid-template-columns:2fr 1fr 1fr; gap:1rem}
+    @media (max-width: 900px){ .footer-grid{grid-template-columns:1fr} }
+    .meta{font-size:.9rem; opacity:.9}
+
+    /* Diálogo accesible */
+    dialog{border:none; border-radius:1rem; padding:0; max-width:min(720px, 92%); box-shadow:0 20px 60px rgba(0,0,0,.3)}
+    dialog::backdrop{background:rgba(0,0,0,.35)}
+    .dialog-header{display:flex; align-items:center; gap:.75rem; padding:1rem; background:var(--azul); color:var(--blanco)}
+    .dialog-body{padding:1rem; background:var(--blanco)}
+    .close{margin-left:auto; background:var(--blanco); color:var(--azul); border:none; padding:.35rem .6rem; border-radius:999px; cursor:pointer}
+    .close:focus{outline:3px solid var(--celeste)}
+
+    /* Utilidades */
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .muted{color:#57646f}
+    .tag{display:inline-flex; align-items:center; gap:.35rem; font-size:.8rem; padding:.2rem .5rem; background:var(--celeste); color:#00233d; border-radius:999px}
+
+    /* Motion reduce */
+    @media (prefers-reduced-motion: no-preference){
+      .fade-in{animation:fade .6s ease both}
+      @keyframes fade{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header role="banner">
+    <div class="container header-inner">
+      <div class="brand" aria-label="Inicio">
+        <div class="logo" aria-hidden="true">PI</div>
+        <h1>PISE — Protocolos de Emergencia</h1>
+      </div>
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="#protocolos">Protocolos</a></li>
+          <li><a href="#recursos">Recursos</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="fade-in">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <h2 id="hero-title" style="margin:0 0 .5rem">Actúa seguro. Actúa rápido.</h2>
+          <p class="muted" style="margin:0">Aquí encontrarás los pasos a seguir ante emergencias dentro del colegio. Revisa cada protocolo y comparte con tu curso.</p>
+          <div class="cta">
+            <a class="btn primary" href="#protocolos">Ver protocolos</a>
+            <a class="btn secondary" href="#recursos">Ver recursos</a>
+          </div>
+          <div class="kpis" aria-hidden="true">
+            <div class="kpi"><strong>6</strong><div>Emergencias</div></div>
+            <div class="kpi"><strong>24/7</strong><div>Disponible</div></div>
+            <div class="kpi"><strong>100%</strong><div>Accesible</div></div>
+          </div>
+        </div>
+        <div>
+          <div class="media">
+            <!-- Reemplazar por video institucional si existe -->
+            <iframe title="Video institucional de seguridad" src="https://www.youtube.com/watch?v=LdzhJOWwLys&t=277s" allowfullscreen loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Protocolos -->
+    <section id="protocolos" class="section container" aria-labelledby="protocolos-title">
+      <h2 id="protocolos-title">Protocolos de emergencia</h2>
+      <p class="muted" style="margin-top:0">“Guía de actuación ante emergencias”</p>
+
+      <div class="cards" role="list">
+        <!-- Card template helper in comments ↓
+          Copiar/pegar y reemplazar data-emergencia, #id del dialog y contenidos
+        -->
+        
+        <!-- 1) Incendios -->
+        <article class="card" role="listitem" data-emergencia="incendios">
+          <div class="card-header">
+            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2s4 3 4 7a4 4 0 0 1-8 0c0-2 1-4 4-7Z" fill="currentColor"/><path d="M6 14c0 4 3 8 6 8s6-4 6-8a6 6 0 0 0-12 0Z" fill="#f57c00"/></svg>
+            <strong>Incendios</strong>
+            <span class="chip">Riesgo: Fuego/Humo</span>
+          </div>
+          <div class="card-body">
+            <p class="risk">Identificación del riesgo : presencia de humo, llamas, olor a quemado, alarmas activas.</p>
+            <div class="actions">
+              <button class="pill primary" data-open="#dlg-incendios">Ver pasos</button>
+              <a class="pill" href="#recursos">Ver recursos</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2) Accidentes -->
+        <article class="card" role="listitem" data-emergencia="accidentes">
+          <div class="card-header">
+            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#73BA00"/><path d="M11 6h2v12h-2zM6 11h12v2H6z" fill="#fff"/></svg>
+            <strong>Accidentes</strong>
+            <span class="chip">Riesgo: Lesiones</span>
+          </div>
+          <div class="card-body">
+            <p class="risk">Identificación del riesgo : caídas, cortes, golpes, hemorragias, esguinces.</p>
+            <div class="actions">
+              <button class="pill primary" data-open="#dlg-accidentes">Ver pasos</button>
+              <a class="pill" href="#recursos">Botiquín</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3) Sismos -->
+        <article class="card" role="listitem" data-emergencia="sismos">
+          <div class="card-header">
+            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M3 15l4-6 4 6 4-6 6 9H3z" fill="#00447A"/></svg>
+            <strong>Sismos</strong>
+            <span class="chip">Riesgo: Estructural</span>
+          </div>
+          <div class="card-body">
+            <p class="risk">Identificación del riesgo : movimiento sísmico, caída de objetos, ruptura de vidrios.</p>
+            <div class="actions">
+              <button class="pill primary" data-open="#dlg-sismos">Ver pasos</button>
+              <a class="pill" href="#recursos">Zonas seguras</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4) Fallas eléctricas -->
+        <article class="card" role="listitem" data-emergencia="fallas-electricas">
+          <div class="card-header">
+            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" fill="#7BDCFF"/></svg>
+            <strong>Fallas eléctricas</strong>
+            <span class="chip">Riesgo: Electrocución</span>
+          </div>
+          <div class="card-body">
+            <p class="risk">Identificación del riesgo : chispas, olor a quemado eléctrico, cortes de luz, cables expuestos.</p>
+            <div class="actions">
+              <button class="pill primary" data-open="#dlg-electricas">Ver pasos</button>
+              <a class="pill" href="#recursos">Corte general</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5) Fugas de gas -->
+        <article class="card" role="listitem" data-emergencia="fugas-gas">
+          <div class="card-header">
+            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2C8 5 6 8 6 12a6 6 0 1 0 12 0c0-4-2-7-6-10z" fill="#83B81A"/></svg>
+            <strong>Fugas de gas</strong>
+            <span class="chip">Riesgo: Explosión/Intoxicación</span>
+          </div>
+          <div class="card-body">
+            <p class="risk">Identificación del riesgo : olor fuerte a gas, silbidos en cañerías, mareos o dolor de cabeza.</p>
+            <div class="actions">
+              <button class="pill primary" data-open="#dlg-gas">Ver pasos</button>
+              <a class="pill" href="#recursos">Válvulas</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6) Uso de desfibrilador -->
+        <article class="card" role="listitem" data-emergencia="desfibrilador">
+          <div class="card-header">
+            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.5-7-10A7 7 0 0 1 20 8c0 5.5-8 13-8 13z" fill="#e53935"/><path d="M10 12l2-4 2 4h-2l-2 4" stroke="#fff" stroke-width="2"/></svg>
+            <strong>Uso de desfibrilador (DEA)</strong>
+            <span class="chip">Riesgo: Paro cardiorrespiratorio</span>
+          </div>
+          <div class="card-body">
+            <p class="risk">Identificación del riesgo : persona inconsciente, no respira o no tiene pulso.</p>
+            <div class="actions">
+              <button class="pill primary" data-open="#dlg-dea">Ver pasos</button>
+              <a class="pill" href="#recursos">Video DEA</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Recursos (imágenes / videos) -->
+    <section id="recursos" class="section container" aria-labelledby="recursos-title">
+        <h2 id="recursos-title">Recursos de apoyo</h2>
+        <div class="resources">
+          <div class="media" aria-label="Video sobre uso del DEA">
+            <iframe 
+              title="Cómo usar un DEA"
+              src="https://www.youtube.com/embed/4xb_UpROOco" 
+              frameborder="0" 
+              allowfullscreen 
+              loading="lazy">
+            </iframe>
+          </div>
+          <!-- Galería de imágenes sigue aquí -->
+        </div>
+      </section>
+
+    <!-- Contacto / pie -->
+    <section id="contacto" class="section container" aria-labelledby="contacto-title">
+      <h2 id="contacto-title">Contacto y dudas</h2>
+      <p class="muted">Para reportar observaciones sobre PISE o solicitar capacitación, escribir al correo <a href="mailto:ronaldgarcia@insucoabg.cl">ronaldgarcia@insucoabg.cl</a> o a Convivencia Escolar.</p>
+      <details>
+        <summary class="tag">Ver teléfonos internos</summary>
+        <ul>
+          <li>Inspectoría: (xx) xxxx xxxx</li>
+          <li>Enfermería: (xx) xxxx xxxx</li>
+          <li>Mantención: (xx) xxxx xxxx</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <div class="container footer-grid">
+      <div>
+        <strong>PISE — Colegio</strong>
+        <p class="meta">Sección informativa para actuar ante emergencias. Revisa siempre las señaléticas del establecimiento.</p>
+      </div>
+      <div>
+        <div class="meta">Última actualización: <time id="last-updated" datetime="">—</time></div>
+      </div>
+      <div style="text-align:right">
+        <a class="pill" href="#" id="btn-imprimir">Imprimir/Guardar PDF</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Diálogos de pasos (contenido provisorio) -->
+  <dialog id="dlg-incendios" aria-labelledby="dlg-incendios-title">
+    <div class="dialog-header">
+      <strong id="dlg-incendios-title">Pasos ante Incendios</strong>
+      <button class="close" data-close>✕ <span class="sr-only">Cerrar</span></button>
+    </div>
+    <div class="dialog-body">
+      <ol>
+        <li>Mantén la calma, activa la alarma y notifica a un adulto responsable.</li>
+        <li>Evacúa siguiendo las rutas señalizadas hacia el punto de encuentro.</li>
+        <li>No uses ascensores. Si hay humo, desplázate agachado.</li>
+        <li>Si sabes usarlo y es seguro, utiliza un extintor ABC.</li>
+        <li>Pasa lista en el punto de encuentro. Espera instrucciones.</li>
+      </ol>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-accidentes" aria-labelledby="dlg-accidentes-title">
+    <div class="dialog-header">
+      <strong id="dlg-accidentes-title">Pasos ante Accidentes</strong>
+      <button class="close" data-close>✕ <span class="sr-only">Cerrar</span></button>
+    </div>
+    <div class="dialog-body">
+      <ol>
+        <li>Verifica tu seguridad y la de la persona accidentada.</li>
+        <li>Solicita ayuda a Inspectoría/Enfermería. No muevas si sospechas lesión grave.</li>
+        <li>Detén hemorragias con presión directa y guantes si están disponibles.</li>
+        <li>Registra el incidente y comunica a apoderados según protocolo.</li>
+      </ol>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-sismos" aria-labelledby="dlg-sismos-title">
+    <div class="dialog-header">
+      <strong id="dlg-sismos-title">Pasos ante Sismos</strong>
+      <button class="close" data-close>✕ <span class="sr-only">Cerrar</span></button>
+    </div>
+    <div class="dialog-body">
+      <ol>
+        <li>Durante el sismo: Agáchate, Cúbrete y Afírmate bajo un mueble resistente.</li>
+        <li>Al terminar: evacúa ordenadamente hacia la zona segura designada.</li>
+        <li>Alejarse de ventanas, vidrios y objetos que puedan caer.</li>
+        <li>Docentes pasan lista y reportan novedades a coordinación.</li>
+      </ol>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-electricas" aria-labelledby="dlg-electricas-title">
+    <div class="dialog-header">
+      <strong id="dlg-electricas-title">Pasos ante Fallas Eléctricas</strong>
+      <button class="close" data-close>✕ <span class="sr-only">Cerrar</span></button>
+    </div>
+    <div class="dialog-body">
+      <ol>
+        <li>No toques cables ni equipos mojados; corta el suministro si es seguro.</li>
+        <li>Reporta inmediatamente a Mantención e Inspectoría.</li>
+        <li>Si hay fuego eléctrico, usa extintor tipo C. No uses agua.</li>
+        <li>Aísla el área y espera a personal autorizado.</li>
+      </ol>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-gas" aria-labelledby="dlg-gas-title">
+    <div class="dialog-header">
+      <strong id="dlg-gas-title">Pasos ante Fugas de Gas</strong>
+      <button class="close" data-close>✕ <span class="sr-only">Cerrar</span></button>
+    </div>
+    <div class="dialog-body">
+      <ol>
+        <li>No enciendas ni apagues interruptores. No uses llamas.</li>
+        <li>Ventila el lugar abriendo puertas y ventanas si es seguro.</li>
+        <li>Cierra válvulas de gas y evacúa hacia el exterior.</li>
+        <li>Informa a Mantención y llama a emergencias si corresponde.</li>
+      </ol>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-dea" aria-labelledby="dlg-dea-title">
+    <div class="dialog-header">
+      <strong id="dlg-dea-title">Pasos para Uso de Desfibrilador (DEA)</strong>
+      <button class="close" data-close>✕ <span class="sr-only">Cerrar</span></button>
+    </div>
+    <div class="dialog-body">
+      <ol>
+        <li>Verifica seguridad de la escena y respuesta de la persona.</li>
+        <li>Llama a emergencias y trae el DEA. Inicia RCP (30:2) si no respira.</li>
+        <li>Enciende el DEA, coloca parches como indica el dispositivo.</li>
+        <li>Sigue las instrucciones de voz del DEA. Asegúrate de no tocar al paciente durante el análisis/descarga.</li>
+        <li>Continúa RCP y sigue indicaciones hasta llegada de ayuda profesional.</li>
+      </ol>
+    </div>
+  </dialog>
+
+  <script>
+    // ---- JS accesible: abrir/cerrar diálogos, fecha, imprimir ----
+    (function(){
+      const openers = document.querySelectorAll('[data-open]');
+      const closers = document.querySelectorAll('[data-close]');
+      openers.forEach(btn=>{
+        btn.addEventListener('click',()=>{
+          const sel = btn.getAttribute('data-open');
+          const dlg = document.querySelector(sel);
+          if(dlg){ dlg.showModal(); }
+        })
+      })
+      closers.forEach(btn=>{
+        btn.addEventListener('click',()=>{
+          const dlg = btn.closest('dialog');
+          if(dlg) dlg.close();
+        })
+      })
+      document.addEventListener('keydown', (e)=>{
+        if(e.key==='Escape'){
+          document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+        }
+      })
+      // Fecha de última actualización
+      const t = document.getElementById('last-updated');
+      if(t){
+        const now = new Date();
+        const iso = now.toISOString();
+        t.setAttribute('datetime', iso);
+        t.textContent = now.toLocaleDateString('es-CL', {year:'numeric', month:'long', day:'numeric'});
+      }
+      // Imprimir / PDF
+      const btnImp = document.getElementById('btn-imprimir');
+      if(btnImp){ btnImp.addEventListener('click', (e)=>{ e.preventDefault(); window.print(); }); }
+    })();
+  </script>
+</body>
+</html>
